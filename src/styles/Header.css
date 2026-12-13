@@ -1,0 +1,17 @@
+.header-button {
+    margin: none;
+    padding: none;
+    padding-left: 16px;
+    padding-right: 16px;
+    background-color: rgba(0,0,0,0);
+    border: none;
+    height: calc(100% - 3px);
+    border-radius: none;
+    color: #CCCCCC;
+}
+
+.header-button:hover {
+    height: 100%;
+    border-bottom: 3px solid white;
+    color: white;
+}
