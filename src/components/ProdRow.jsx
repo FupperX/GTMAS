@@ -85,6 +85,12 @@ export const ProdRow = ({materialId, productionInfo, gameData}) => {
     
     const data = useMemo(() => productionInfo[materialId], [productionInfo, materialId]);
 
+    const total = useMemo(() => {
+        let totalNet = 0;
+        Object.values(data).forEach((planetData) => planetData.forEach((compData) => totalNet += compData.net));
+        return totalNet;
+    }, [data]);
+
     return <div className="p-2 m-2" style={{width: "100%", border: "1px solid #555555", borderRadius: "2%"}}>
         <MaterialDisplay materialId={materialId} gameData={gameData} />
         <br /><p>Planets:</p>
@@ -104,7 +110,8 @@ export const ProdRow = ({materialId, productionInfo, gameData}) => {
                     </div>
                 </div>)}
         </div>
-        <br /><p>Inputs:</p>
+        <br /><p>Total Surplus/Deficit: <span style={{color: total > 0 ? "#00DD00" : "#DD0000"}}>{Math.floor(total).toLocaleString()}</span>/d</p>
+        <p>Inputs:</p>
         {recipes[selectedRecipe].inputs.filter((input) => !showMaterial(input.id)).map((input) => 
             <MaterialDisplay key={recipes[selectedRecipe].id+"-"+input.id} materialId={input.id} gameData={gameData} />
         )}
