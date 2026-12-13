@@ -63,14 +63,19 @@ const ExpandableMaterial = ({recipes, selectedRecipe, input, gameData, productio
             width: "fit-content",
             display: "flex",
             alignItems: "center",
-            cursor: "pointer"
+            cursor: "pointer",
+            userSelect: "none"
         }} onClick={() => {
             setExpanded(!expanded);
         }}>
             {expanded ? <MdKeyboardDoubleArrowDown className="me-2" /> : <MdKeyboardDoubleArrowRight className="me-2" />}
             <MaterialDisplay key={recipes[selectedRecipe].id+"-"+input.id} materialId={input.id} gameData={gameData} />
         </div>
-        {expanded && <ProdRow materialId={input.id} productionInfo={productionInfo} gameData={gameData} />}
+        <div style={{height: expanded ? "auto" : "0px", interpolateSize: "allow-keywords", transition: "height 0.3s ease"}}>
+            <div style={{visibility: expanded ? "visible" : "hidden"}}>
+                <ProdRow materialId={input.id} productionInfo={productionInfo} gameData={gameData} />
+            </div>
+        </div>
     </div>;
 };
 
