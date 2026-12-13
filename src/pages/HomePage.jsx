@@ -2,13 +2,8 @@ import { useContext, useEffect, useState } from "react";
 import { Header } from "../components/Header";
 import { AppState } from "../context/AppProvider";
 import { Spinner } from "react-bootstrap";
-import { fetchWithToken, getGuildProduction } from "../utils/general";
+import { fetchWithToken, getGuildProduction, showMaterial } from "../utils/general";
 import { ProdRow } from "../components/ProdRow";
-
-const MIN_ID = 183;
-const MAX_ID = 200;
-
-const showMaterial = (mat) => mat >= MIN_ID && mat <= MAX_ID;
 
 const processInfo = (info) => {
     if(!info?.entries?.length) return null;
@@ -100,7 +95,9 @@ export const HomePage = () => {
 
                 {Object.keys(productionInfo)
                     .filter((materialId) => showMaterial(materialId))
-                    .map((materialId) => <ProdRow key={materialId} materialId={materialId} data={productionInfo[materialId]} gameData={gameData} />)}
+                    .map((materialId) => <div style={{paddingBottom: "30px", marginBottom: "30px", borderBottom: "1px solid #BBBBBB"}}>
+                        <ProdRow key={materialId} materialId={materialId} productionInfo={productionInfo} gameData={gameData} />
+                    </div>)}
             </div>}
         </div>
     </div>;

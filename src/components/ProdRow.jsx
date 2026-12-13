@@ -1,4 +1,6 @@
 import { useMemo, useState } from "react";
+import { showMaterial } from "../utils/general";
+import { MdKeyboardDoubleArrowDown, MdKeyboardDoubleArrowRight } from "react-icons/md";
 
 const PLANET_TYPE_NAMES = {
     "2": "P_Desert",
@@ -51,25 +53,60 @@ const PlanetDisplay = ({planetId, gameData}) => {
     </span>
 };
 
-export const ProdRow = ({materialId, data, gameData}) => {
+const ExpandableMaterial = ({recipes, selectedRecipe, input, gameData, productionInfo}) => {
+    const [expanded, setExpanded] = useState(false);
+
+    return <div className="me-2" style={{flexGrow: "1"}}>
+        <div className="pe-2 ps-2 me-1 ms-1 mt-1 mb-1" style={{
+            backgroundColor: "black",
+            borderRadius: "5%",
+            width: "fit-content",
+            display: "flex",
+            alignItems: "center",
+            cursor: "pointer"
+        }} onClick={() => {
+            setExpanded(!expanded);
+        }}>
+            {expanded ? <MdKeyboardDoubleArrowDown className="me-2" /> : <MdKeyboardDoubleArrowRight className="me-2" />}
+            <MaterialDisplay key={recipes[selectedRecipe].id+"-"+input.id} materialId={input.id} gameData={gameData} />
+        </div>
+        {expanded && <ProdRow materialId={input.id} productionInfo={productionInfo} gameData={gameData} />}
+    </div>;
+};
+
+export const ProdRow = ({materialId, productionInfo, gameData}) => {
     const recipes = useMemo(() => gameData.recipesByOutput[materialId], [gameData, materialId]);
     const [selectedRecipe, setSelectedRecipe] = useState(0);
+    
+    const data = useMemo(() => productionInfo[materialId], [productionInfo, materialId]);
 
-    return <div>
+    return <div className="p-2 m-2" style={{width: "100%", border: "1px solid #555555", borderRadius: "2%"}}>
         <MaterialDisplay materialId={materialId} gameData={gameData} />
         <br /><p>Planets:</p>
-        {Object.keys(data)
-            .map((planetId) => <div style={{display: "flex"}}>
-                <PlanetDisplay key={materialId+"-"+planetId} planetId={planetId} gameData={gameData} />: {data[planetId].map((compData) => <div key={materialId+"-"+planetId+"-"+compData.companyId} 
-                    className="pe-2 ps-2 me-1 ms-1" style={{
-                    backgroundColor: "black",
-                    borderRadius: "10%"
-                }}>
-                    {compData.companyName} (<span style={{color: compData.net > 0 ? "#00DD00" : "#DD0000"}}>{Math.floor(compData.net).toLocaleString()}</span>/d)
+        <div>
+            {Object.keys(data)
+                .map((planetId, i) => <div className="pt-1 pb-1" style={{display: "flex", borderTop: (i === 0 ? "1px solid #111111": "none"), borderBottom: "1px solid #111111"}}>
+                    <div style={{width: "150px"}}>
+                        <PlanetDisplay key={materialId+"-"+planetId} planetId={planetId} gameData={gameData} />
+                    </div> <div>
+                        {data[planetId].map((compData) => <div key={materialId+"-"+planetId+"-"+compData.companyId} 
+                            className="pe-2 ps-2 me-1 ms-1 mt-1 mb-1" style={{
+                            backgroundColor: "black",
+                            borderRadius: "5%"
+                        }}>
+                            {compData.companyName} (<span style={{color: compData.net > 0 ? "#00DD00" : "#DD0000"}}>{Math.floor(compData.net).toLocaleString()}</span>/d)
+                        </div>)}
+                    </div>
                 </div>)}
-            </div>)}
+        </div>
         <br /><p>Inputs:</p>
-        {recipes[selectedRecipe].inputs.map((input) => <MaterialDisplay key={recipes[selectedRecipe].id+"-"+input.id} materialId={input.id} gameData={gameData} />)}
-        <hr />
+        {recipes[selectedRecipe].inputs.filter((input) => !showMaterial(input.id)).map((input) => 
+            <MaterialDisplay key={recipes[selectedRecipe].id+"-"+input.id} materialId={input.id} gameData={gameData} />
+        )}
+        <div style={{display: "flex", width: "100%"}}>
+            {recipes[selectedRecipe].inputs.filter((input) => showMaterial(input.id)).map((input) => 
+                <ExpandableMaterial recipes={recipes} selectedRecipe={selectedRecipe} input={input} gameData={gameData} productionInfo={productionInfo} />
+            )}
+        </div>
     </div>;
 };

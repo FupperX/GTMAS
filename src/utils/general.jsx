@@ -21,3 +21,8 @@ export const getCompanyInfo = async (token) => {
 export const getGuildProduction = async (token) => {
     return await fetchWithToken("intel/context/guild/production?guild_id=63", token);
 };
+
+const MIN_ID = 183;
+const MAX_ID = 200;
+
+export const showMaterial = (mat) => mat >= MIN_ID && mat <= MAX_ID;
