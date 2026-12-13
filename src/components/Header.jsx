@@ -65,7 +65,7 @@ const ApiKeyModal = ({show, onHide}) => {
         <Modal.Body className="bg-dark text-white">
             <Form noValidate onSubmit={(e) => {e.preventDefault(); handleSubmit();}}>
                 <Form.Group controlId="apikey">
-                    <Form.Label><b>Extended</b> API Key</Form.Label>
+                    <Form.Label>API Key</Form.Label>
                     <Form.Control
                         type="text"
                         placeholder="Enter your API key"

@@ -34,7 +34,7 @@ const MaterialDisplay = ({materialId, gameData}) => {
 
     return <span style={{display: "flex", alignItems: "center"}}>
         <svg className="me-1" style={{height: "20px", width: "20px"}}>
-            <use href={`/CJwWOmOb.svg#${(ICON_OVERRIDE[name] ?? name).replace(" ", "").replace("'", "")}`}></use>
+            <use href={`/GTMAS/CJwWOmOb.svg#${(ICON_OVERRIDE[name] ?? name).replace(" ", "").replace("'", "")}`}></use>
         </svg>
         <span> {name}</span>
     </span>
@@ -47,7 +47,7 @@ const PlanetDisplay = ({planetId, gameData}) => {
 
     return <span style={{display: "flex", alignItems: "center"}}>
         <svg className="me-1" style={{height: "20px", width: "20px"}}>
-            <use href={`/CJwWOmOb.svg#${PLANET_TYPE_NAMES[typeId]}`}></use>
+            <use href={`/GTMAS/CJwWOmOb.svg#${PLANET_TYPE_NAMES[typeId]}`}></use>
         </svg>
         <span> {name}</span>
     </span>
