@@ -91,7 +91,7 @@ export const HomePage = () => {
             {(companyInfoLoading || loading) && <Spinner />}
             {!companyInfo && !companyInfoLoading && <p>Set an API key to continue.</p>}
             {productionInfo && gameData && <div>
-                <h1>Guild Production</h1>
+                <h1>Satellite Heavy Injection Team - Guild Production</h1>
 
                 {Object.keys(productionInfo)
                     .filter((materialId) => showMaterial(materialId))
